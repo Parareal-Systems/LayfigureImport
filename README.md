@@ -130,6 +130,9 @@ comes from the installed Layfigure extension. Nothing has to be on PATH, and no 
     ./build.sh              # dist/layfigure_import-<version>.zip, then a test Blender with it and Layfigure
     ./build.sh --no-launch  # build and validate only
 
+The repository's Releases have the zip ready-built. To publish a new one, raise `version` in
+`layfigure_import/blender_manifest.toml` and `__version__` in `layfigure_import/__init__.py`: the pipeline releases it when that reaches `main`.
+
 Install it with Preferences > Get Extensions > Install from Disk, next to Layfigure. Then:
 
 - **File > Import > DAZ / Poser Bundle**, or drop a `.zip` / `.rar` / `.7z` on the 3D view, imports
