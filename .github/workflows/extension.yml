@@ -1,0 +1,32 @@
+# Builds the add-on, checks that Blender can install and load it, and publishes every new version as a release.
+
+name: Extension
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - ".github/workflows/extension.yml"
+      - "build.sh"
+      - "layfigure_import/**"
+      - "tests/**"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the run before it. On main every run finishes
+concurrency:
+  group: extension-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  extension:
+    permissions:
+      contents: write
+    uses: Parareal-Systems/.github/.github/workflows/blender-extension.yml@main
+    with:
+      packages: python3-numpy 7zip
+      tests: python3 -B -m unittest discover -s tests -v
