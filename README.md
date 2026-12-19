@@ -1,4 +1,4 @@
-# ImportAnything
+# Layfigure Import
 
 Unpacks DAZ Studio / Poser content bundles (`.zip`, `.rar`, `.7z`, nested
 archives, or already-unpacked folders) and merges them into a normalised
@@ -56,11 +56,11 @@ A library root is a plain unpacked DAZ content directory:
   `Runtime/Geometries`.
 - `Unsorted/<product>/` - content whose proper place could not be determined.
 - DSON files (`.duf`, `.dsf`) are JSON, plain or gzip-compressed regardless of
-  extension, sometimes with a UTF-8 BOM. ImportAnything copies them
+  extension, sometimes with a UTF-8 BOM. Layfigure Import copies them
   byte-for-byte; it never recompresses or rewrites them.
-- No two siblings differ only by case. ImportAnything never creates such a
+- No two siblings differ only by case. Layfigure Import never creates such a
   pair; `doctor` finds pre-existing ones.
-- Folders whose name starts with `.` at the library root (`.importanything-staging`,
+- Folders whose name starts with `.` at the library root (`.layfigure_import-staging`,
   DAZ's `.daz_library`) are not content and are ignored by `scan` and `doctor`.
 
 `layfigure_library.json` at the root:
@@ -123,11 +123,11 @@ product entry in place and copies nothing.
 
 ## In Blender
 
-ImportAnything is also a Blender extension (Blender 4.2 or later). Everything runs from inside Blender:
+Layfigure Import is also a Blender extension (Blender 4.2 or later). Everything runs from inside Blender:
 the Genesis 9 conversions start a background copy of the same Blender, and Layfigure's DSON reader
 comes from the installed Layfigure extension. Nothing has to be on PATH, and no sibling folder is needed.
 
-    ./build.sh              # dist/importanything-<version>.zip, then a test Blender with it and Layfigure
+    ./build.sh              # dist/layfigure_import-<version>.zip, then a test Blender with it and Layfigure
     ./build.sh --no-launch  # build and validate only
 
 Install it with Preferences > Get Extensions > Install from Disk, next to Layfigure. Then:
@@ -135,9 +135,9 @@ Install it with Preferences > Get Extensions > Install from Disk, next to Layfig
 - **File > Import > DAZ / Poser Bundle**, or drop a `.zip` / `.rar` / `.7z` on the 3D view, imports
   bundles. Refit and character conversion follow for what was imported, as with the command
   line. A dialog then offers to archive the imported files into `<library>/archive/`.
-- The **ImportAnything** tab in the 3D view sidebar has the Genesis 9 conversions (refit, characters,
+- The **Layfigure Import** tab in the 3D view sidebar has the Genesis 9 conversions (refit, characters,
   Poser items, generated humanoids), Rescan Library and Check Library. Jobs run in the background
-  with progress and a Cancel button, and each report goes in the text "ImportAnything Report".
+  with progress and a Cancel button, and each report goes in the text "Layfigure Import Report".
 - **Preferences**: the library to write into (default: Layfigure's first library), extra
   libraries to read from (default: the rest of Layfigure's), and the optional MediaPipe Python
   and face model for the humanoid head morph.
@@ -150,25 +150,25 @@ not). The humanoid head morph needs MediaPipe, which cannot be installed into Bl
 
 ```sh
 # import (the "import" word is optional)
-python -m importanything Product.zip Bundle.rar ./unpacked_folder --library /path/to/LayfigureLibrary
-python -m importanything *.zip --library /path/to/LayfigureLibrary --dry-run     # plan only
-python -m importanything Product.zip --library /path/to/LayfigureLibrary --overwrite
-python -m importanything Product.zip --library /path/to/LayfigureLibrary --json  # machine-readable
+python -m layfigure_import Product.zip Bundle.rar ./unpacked_folder --library /path/to/LayfigureLibrary
+python -m layfigure_import *.zip --library /path/to/LayfigureLibrary --dry-run     # plan only
+python -m layfigure_import Product.zip --library /path/to/LayfigureLibrary --overwrite
+python -m layfigure_import Product.zip --library /path/to/LayfigureLibrary --json  # machine-readable
 
 # rebuild layfigure_library.json for an existing unpacked library (imports nothing)
-python -m importanything scan --library /path/to/library
-python -m importanything scan --library /path/to/library --manifest-out /elsewhere/manifest.json
+python -m layfigure_import scan --library /path/to/library
+python -m layfigure_import scan --library /path/to/library --manifest-out /elsewhere/manifest.json
 
 # report sibling folders/files that differ only by case; --fix merges them
-python -m importanything doctor --library /path/to/library
-python -m importanything doctor --library /path/to/library --fix
+python -m layfigure_import doctor --library /path/to/library
+python -m layfigure_import doctor --library /path/to/library --fix
 ```
 
 Import options: `--dry-run`, `--overwrite`, `--json`, `--staging-dir DIR`,
 `--max-depth N`, `-v` (list every file), `--no-refit`, `--no-characters`,
 `--no-models`, `--model-scale CM`, `--base-library DIR`, `--archive` / `--no-archive`.
 
-After an import, ImportAnything asks whether to archive the imported bundle files, if it is
+After an import, Layfigure Import asks whether to archive the imported bundle files, if it is
 run in a terminal. Archiving moves them into `<library>/archive/`; scans skip that folder.
 A split RAR (`x.part1.rar`, `x.part2.rar`, ...) moves as a set. A file the archive already
 holds byte for byte is removed, and a different file of the same name is stored as
@@ -219,7 +219,7 @@ one other power of ten and 80 % of all such pieces agree. Nothing is rescaled:
 the product gets a `scale` entry and a warning, for the reader to act on.
 
 **Staging.** By default archives are unpacked into
-`<library>/.importanything-staging/` (same filesystem, so files are *moved*
+`<library>/.layfigure_import-staging/` (same filesystem, so files are *moved*
 into place, and a RAM-backed `/tmp` is not filled); it is removed afterwards.
 With `--dry-run` the default is the system temp dir so that nothing is written
 to the library; give `--staging-dir` if your temp dir is too small. Folder
@@ -239,7 +239,7 @@ removed; files that differ are left in place and reported as unresolved. Run
 ## API
 
 ```python
-from importanything import import_bundle, import_many, scan_library, find_case_collisions
+from layfigure_import import import_bundle, import_many, scan_library, find_case_collisions
 
 report = import_bundle("Product.zip", "/path/to/LayfigureLibrary",
                        overwrite=False, dry_run=False)
@@ -259,7 +259,7 @@ product lists.
 
 `import_bundle` raises `UnsupportedFormatError` (`.exe`, unknown file types),
 `NoExtractorError`, `ExtractionError` (corrupt, encrypted, too large),
-`NoContentError` or `ManifestError`, all subclasses of `ImportAnythingError`.
+`NoContentError` or `ManifestError`, all subclasses of `LayfigureImportError`.
 Other helpers: `fix_case_collisions`, `load_manifest`, `write_manifest`,
 `load_json` / `read_asset_info` (gzip-or-plain DSON reader), `Limits`.
 
@@ -298,7 +298,7 @@ Other helpers: `fix_case_collisions`, `load_manifest`, `write_manifest`,
 ## Tests
 
 ```sh
-IMPORTANYTHING_TEST_TMP=/some/scratch/dir python3 -B -m unittest discover -s tests -v
+LAYFIGURE_IMPORT_TEST_TMP=/some/scratch/dir python3 -B -m unittest discover -s tests -v
 ```
 
 Fixtures are synthetic and built at test time. The `.7z` test needs the `7z`
@@ -328,7 +328,7 @@ and hair in a single surface, no skeleton, no parts. This command takes it apart
 content:
 
 ```
-python -m importanything humanoid Model.glb [More.obj ...] --library <root>
+python -m layfigure_import humanoid Model.glb [More.obj ...] --library <root>
                                   [--base-library <other root>]... [--out DIR] [--name NAME]
                                   [--faces N] [--no-head-morph] [--overwrite]
                                   [--blender PATH] [--layfigure PATH] [-v] [--json]
@@ -358,7 +358,7 @@ with the morph dialled on the figure, the piece takes the shape the model wears 
 following the figure's surface. Layfigure does this for a fitted item's morph with the id of
 the figure's; DAZ Studio's auto-follow links morphs of the same name too, which was not tried.
 
-How it works (`importanything/convert/humanoid_g9.py`): the Genesis 9 body is **posed inside the
+How it works (`layfigure_import/convert/humanoid_g9.py`): the Genesis 9 body is **posed inside the
 model** joint by joint; a lighter copy of the model (seams welded, 200,000 polygons by default, UVs
 kept) **takes Genesis 9's skin weights** where it clearly is that part of the body, and the rest is
 filled in along the model's own surface; what a hand rests on is **cut loose from the arm**; the
@@ -408,7 +408,7 @@ figures, `.pp2` props, `.pz2` material poses under `Runtime/Libraries`, `.obj` g
 under `Runtime/Geometries`. This command turns them into Genesis 9 DSON content:
 
 ```
-python -m importanything poser --library <root> [--base-library <other root>]...
+python -m layfigure_import poser --library <root> [--base-library <other root>]...
                                [--out DIR] [--item "/Runtime/Libraries/Character/X/Y.cr2"]...
                                [--overwrite] [--blender PATH] [--layfigure PATH] [--json]
 ```
@@ -448,8 +448,8 @@ to `Props/<product>/` with their data in `data/<vendor>/<product>/<item>/`.
 
 The report gives, per item, the detected family, the distance to the body before (on the
 generation-4 shape) and after (on Genesis 9) as mean and 95th percentile, vertex and bone
-counts and notes. The code is in `importanything/poser/` (readers, stdlib only) and
-`importanything/convert/poser_g9.py` (runs in Blender).
+counts and notes. The code is in `layfigure_import/poser/` (readers, stdlib only) and
+`layfigure_import/convert/poser_g9.py` (runs in Blender).
 
 Limits:
 
@@ -474,7 +474,7 @@ filed under `People/Genesis 9/...`. This runs automatically at the end of an imp
 imported products' files only (skip with `--no-refit`), and on demand for the whole library:
 
 ```
-python -m importanything refit --library <root> [--base-library <other root>]...
+python -m layfigure_import refit --library <root> [--base-library <other root>]...
                                [--preset "/People/Genesis 8 Female/Clothing/X/Y.duf"]...
                                [--overwrite] [--blender PATH] [--layfigure PATH] [--json]
 ```
@@ -559,7 +559,7 @@ character. This runs automatically at the end of an import, after the refit, on 
 products' files only (skip with `--no-characters`), and on demand for the whole library:
 
 ```
-python -m importanything characters --library <root> [--base-library <other root>]...
+python -m layfigure_import characters --library <root> [--base-library <other root>]...
                                     [--out DIR] [--character "/People/Genesis 8 Female/Characters/X.duf"]...
                                     [--resolution PX] [--no-bake] [--overwrite]
                                     [--blender PATH] [--layfigure PATH] [-v] [--json]

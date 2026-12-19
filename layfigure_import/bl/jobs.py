@@ -2,7 +2,7 @@
 
 The work runs in a thread and must not touch bpy: it gets plain values read beforehand on the main
 thread. A timer keeps the panel up to date, and when the job ends puts its report in the
-"ImportAnything Report" text and calls ``on_done`` on the main thread.
+"Layfigure Import Report" text and calls ``on_done`` on the main thread.
 """
 import threading
 import time
@@ -10,7 +10,7 @@ import traceback
 
 import bpy
 
-TEXT_NAME = "ImportAnything Report"
+TEXT_NAME = "Layfigure Import Report"
 
 _job = None
 
@@ -34,7 +34,7 @@ class Job:
         with self._lock:
             self._lines.append(line)
             del self._lines[:-50]
-        print("ImportAnything:", line, flush=True)
+        print("Layfigure Import:", line, flush=True)
 
     @property
     def last_line(self):
@@ -69,7 +69,7 @@ def start(title, work, on_done=None):
     if running():
         raise RuntimeError(f"{_job.title} is still running")
     _job = Job(title, work, on_done)
-    threading.Thread(target=_job._run, name="ImportAnything", daemon=True).start()
+    threading.Thread(target=_job._run, name="Layfigure Import", daemon=True).start()
     if not bpy.app.timers.is_registered(_poll):
         bpy.app.timers.register(_poll, first_interval=0.5)
     _redraw()
@@ -108,7 +108,7 @@ def _finish(job):
     text = report_text() or bpy.data.texts.new(TEXT_NAME)
     text.clear()
     text.write(f"{job.title}: {job.status} after {job.seconds} s\n\n{job.report}")
-    print(f"ImportAnything: {job.title} {job.status}; the report is in the text '{TEXT_NAME}'", flush=True)
+    print(f"Layfigure Import: {job.title} {job.status}; the report is in the text '{TEXT_NAME}'", flush=True)
     if job.on_done and job.status == "done":
         try:
             if job.on_done(job):             # it showed its own dialog
@@ -135,7 +135,7 @@ def _notify(job):
             menu.layout.label(text=ln[:120])
         if len(lines) > 12:
             menu.layout.label(text=f"... {len(lines) - 12} more line(s)")
-        menu.layout.operator("import_anything.show_report", icon="TEXT")
+        menu.layout.operator("layfigure_import.show_report", icon="TEXT")
 
     # A popup needs a window (without one Blender crashes); timers run with none in context, so lend the first.
     wm = bpy.context.window_manager

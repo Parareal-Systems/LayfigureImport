@@ -1,4 +1,4 @@
-"""The Blender extension: preferences, operators and the ImportAnything panel. Imports bpy."""
+"""The Blender extension: preferences, operators and the Layfigure Import panel. Imports bpy."""
 from . import jobs, ops, prefs, ui
 
 

@@ -27,7 +27,7 @@ def main():
     import layfigure.dson.morphs  # noqa: F401
     import layfigure.dson.scene  # noqa: F401
     from layfigure import dson
-    from importanything.convert import g9fit
+    from layfigure_import.convert import g9fit
 
     roots = list(dict.fromkeys(job["roots"] + [job["out"]]))
     lib = dson.library.Library(roots)

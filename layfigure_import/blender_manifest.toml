@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 
 # Keep `version` in step with __version__ in __init__.py (build.sh checks).
-id = "importanything"
+id = "layfigure_import"
 version = "1.0.0"
-name = "ImportAnything"
+name = "Layfigure Import"
 tagline = "Unpack DAZ Studio and Poser bundles into a Layfigure library"
 maintainer = "Layfigure project"
 type = "add-on"

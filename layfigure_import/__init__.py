@@ -1,14 +1,14 @@
-"""ImportAnything - unpack DAZ Studio / Poser bundles into a Layfigure library.
+"""Layfigure Import - unpack DAZ Studio / Poser bundles into a Layfigure library.
 
 Standard library only; no ``bpy`` dependency.
 
-    from importanything import import_bundle
+    from layfigure_import import import_bundle
     report = import_bundle("Some Product.zip", "/path/to/LayfigureLibrary")
     print(report.product["id"], report.counts, report.warnings)
 """
 __version__ = "1.0.0"
 
-from .errors import (ExtractionError, ImportAnythingError, ManifestError,  # noqa: E402,F401
+from .errors import (ExtractionError, LayfigureImportError, ManifestError,  # noqa: E402,F401
                      NoContentError, NoExtractorError, UnsupportedFormatError)
 from .extract import Limits, sanitize_component  # noqa: E402,F401
 from .importer import Action, ProductReport, import_bundle, import_many  # noqa: E402,F401
@@ -21,7 +21,7 @@ __all__ = [
     "scan_library", "find_case_collisions", "fix_case_collisions",
     "load_manifest", "write_manifest", "register_converted", "CaseResolver", "sanitize_component",
     "load_json", "read_asset_info",
-    "ImportAnythingError", "UnsupportedFormatError", "NoExtractorError",
+    "LayfigureImportError", "UnsupportedFormatError", "NoExtractorError",
     "ExtractionError", "NoContentError", "ManifestError",
 ]
 

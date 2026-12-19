@@ -45,8 +45,8 @@ import layfigure.dson.library  # noqa: E402,F401
 import layfigure.dson.morphs  # noqa: E402,F401
 import layfigure.dson.scene  # noqa: E402,F401
 from layfigure import dson  # noqa: E402
-from importanything import models  # noqa: E402
-from importanything.convert import g9fit, humanoid_g9, poser_g9  # noqa: E402
+from layfigure_import import models  # noqa: E402
+from layfigure_import.convert import g9fit, humanoid_g9, poser_g9  # noqa: E402
 
 os.makedirs(out, exist_ok=True)
 lib = dson.library.Library(roots + [out])

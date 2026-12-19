@@ -261,7 +261,7 @@ def write_morph(out_root, morph_id, label, deltas, joints, group="/Full Body/Con
     doc = {
         "file_version": "0.6.0.0",
         "asset_info": {"id": g9fit._url(rel), "type": "modifier",
-                       "contributor": {"author": "ImportAnything"},
+                       "contributor": {"author": "Layfigure Import"},
                        "modified": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
         "modifier_library": [{
             "id": morph_id, "name": morph_id, "parent": f"{fig_url}#Genesis9",

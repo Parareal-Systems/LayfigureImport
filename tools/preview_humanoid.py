@@ -59,7 +59,7 @@ import layfigure.dson.library  # noqa: E402,F401
 import layfigure.dson.morphs  # noqa: E402,F401
 import layfigure.dson.scene  # noqa: E402,F401
 from layfigure import dson  # noqa: E402
-from importanything.convert import character_g9, g9fit  # noqa: E402
+from layfigure_import.convert import character_g9, g9fit  # noqa: E402
 
 lib = dson.library.Library([out] + [os.path.abspath(r) for r in roots])
 body = g9fit.G9Body(lib, dson)

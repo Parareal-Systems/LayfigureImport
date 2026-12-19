@@ -760,9 +760,9 @@ def landmark_tools():
     """(python with MediaPipe, model file) for ``face_landmarks.py``, or (None, why not)."""
     here = os.path.dirname(os.path.abspath(__file__))
     repo = os.path.dirname(os.path.dirname(here))
-    python = os.environ.get("IMPORTANYTHING_LANDMARK_PYTHON") or os.path.join(repo, ".venv", "bin", "python")
-    model = os.environ.get("IMPORTANYTHING_FACE_MODEL") or os.path.expanduser(
-        "~/.cache/importanything/face_landmarker.task")
+    python = os.environ.get("LAYFIGURE_IMPORT_LANDMARK_PYTHON") or os.path.join(repo, ".venv", "bin", "python")
+    model = os.environ.get("LAYFIGURE_IMPORT_FACE_MODEL") or os.path.expanduser(
+        "~/.cache/layfigure_import/face_landmarker.task")
     if not os.path.isfile(python):
         return None, f"no Python with MediaPipe at {python} (see requirements.txt)"
     if not os.path.isfile(model):
@@ -1259,11 +1259,11 @@ def humanoid_under(body, bone, top):
 def write_item_morph(out_root, figure_rel, root_id, morph_id, label, deltas):
     """A morph of a wearable under the id of a Genesis 9 morph: with that one dialled on the figure, the
     piece takes this shape instead of following the figure's surface. -> library path"""
-    rel = f"{figure_rel.rsplit('/', 1)[0]}/Morphs/ImportAnything/{morph_id}.dsf"
+    rel = f"{figure_rel.rsplit('/', 1)[0]}/Morphs/LayfigureImport/{morph_id}.dsf"
     keep = np.nonzero(np.abs(deltas).max(axis=1) > 1e-4)[0]
     doc = {
         "file_version": "0.6.0.0",
-        "asset_info": {"id": g9fit._url(rel), "type": "modifier", "contributor": {"author": "ImportAnything"},
+        "asset_info": {"id": g9fit._url(rel), "type": "modifier", "contributor": {"author": "Layfigure Import"},
                        "modified": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
         "modifier_library": [{
             "id": morph_id, "name": morph_id, "parent": g9fit._url(figure_rel, root_id),

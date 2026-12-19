@@ -50,7 +50,7 @@ import layfigure.dson.library  # noqa: E402,F401
 import layfigure.dson.morphs  # noqa: E402,F401
 import layfigure.dson.scene  # noqa: E402,F401
 from layfigure import dson  # noqa: E402
-from importanything.convert import g9fit  # noqa: E402
+from layfigure_import.convert import g9fit  # noqa: E402
 
 lib = dson.library.Library([out] + roots)
 

@@ -1,6 +1,6 @@
 # Generated humanoids to Genesis 9: what was tried
 
-Notes from building the `humanoid` command (`importanything/convert/humanoid_g9.py`). They record
+Notes from building the `humanoid` command (`layfigure_import/convert/humanoid_g9.py`). They record
 what worked, what failed and why, so the failures are not tried again. The models were characters
 from a 3D generator (Meshy): single fused meshes of 0.4 to 3 million triangles with one colour map.
 

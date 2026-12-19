@@ -1,4 +1,4 @@
-"""Command line interface: ``python -m importanything``."""
+"""Command line interface: ``python -m layfigure_import``."""
 from __future__ import annotations
 
 import argparse
@@ -9,7 +9,7 @@ from typing import List, Optional
 
 from . import __version__
 from .constants import MANIFEST_NAME
-from .errors import ImportAnythingError
+from .errors import LayfigureImportError
 from .extract import Limits
 from .importer import ProductReport, import_many
 from .library import find_case_collisions, fix_case_collisions, register_converted, scan_library
@@ -19,10 +19,10 @@ SUBCOMMANDS = ("import", "scan", "doctor", "refit", "characters", "poser", "huma
 
 def _import_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything",
+        prog="python -m layfigure_import",
         description="Unpack DAZ Studio / Poser bundles (zip, rar, 7z, folders) and merge "
                     "them into a Layfigure library.  Other commands: 'scan', 'doctor', 'refit', "
-                    "'characters', 'poser' (see 'python -m importanything scan --help').")
+                    "'characters', 'poser' (see 'python -m layfigure_import scan --help').")
     p.add_argument("sources", nargs="+", metavar="archive-or-dir",
                    help="archives or already-unpacked folders to import")
     p.add_argument("--library", required=True, help="Layfigure library root (created if missing)")
@@ -33,7 +33,7 @@ def _import_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true", help="machine-readable report on stdout")
     p.add_argument("--staging-dir", default=None,
                    help="where to unpack (default: <library>/%s, or the system temp dir "
-                        "with --dry-run)" % ".importanything-staging")
+                        "with --dry-run)" % ".layfigure_import-staging")
     p.add_argument("--max-depth", type=int, default=Limits.max_depth,
                    help="nesting limit for archives inside archives (default %(default)s)")
     p.add_argument("--verbose", "-v", action="store_true", help="list every file action")
@@ -58,7 +58,7 @@ def _import_parser() -> argparse.ArgumentParser:
 
 def _characters_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything characters",
+        prog="python -m layfigure_import characters",
         description="Convert characters made for Genesis, Genesis 2/3/8 into Genesis 9 "
                     "characters: a shape morph, the skin baked onto Genesis 9's UVs and a "
                     "preset under People/Genesis 9/Characters/Converted/. Needs Blender and "
@@ -85,7 +85,7 @@ def _characters_parser() -> argparse.ArgumentParser:
 
 def _refit_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything refit",
+        prog="python -m layfigure_import refit",
         description="Refit and re-rig wearables made for Genesis, Genesis 2/3/8 onto "
                     "Genesis 9 and file them under People/Genesis 9/. Needs Blender and "
                     "the Genesis 9 Starter Essentials in the library.")
@@ -104,7 +104,7 @@ def _refit_parser() -> argparse.ArgumentParser:
 
 def _humanoid_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything humanoid",
+        prog="python -m layfigure_import humanoid",
         description="Turn generated humanoid models (.glb / .gltf / .obj: one character as a single "
                     "textured mesh, best in a T-pose) into Genesis 9 content: clothing and hair "
                     "as wearables rigged to Genesis 9, the face as a head morph. Needs Blender and "
@@ -130,7 +130,7 @@ def _humanoid_parser() -> argparse.ArgumentParser:
 
 def _poser_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything poser",
+        prog="python -m layfigure_import poser",
         description="Convert Poser generation-4 items (clothing and props for Victoria 4, "
                     "Michael 4, The Kids 4 and relatives, .cr2/.pp2 under Runtime/Libraries) "
                     "to Genesis 9 DSON files, and their .pz2 material poses to material "
@@ -152,7 +152,7 @@ def _poser_parser() -> argparse.ArgumentParser:
 
 def _scan_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything scan",
+        prog="python -m layfigure_import scan",
         description="(Re)build %s for an existing unpacked library without importing "
                     "anything." % MANIFEST_NAME)
     p.add_argument("library_pos", nargs="?", metavar="library", help="library root")
@@ -167,7 +167,7 @@ def _scan_parser() -> argparse.ArgumentParser:
 
 def _doctor_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m importanything doctor",
+        prog="python -m layfigure_import doctor",
         description="Report sibling folders/files that differ only by case.")
     p.add_argument("library_pos", nargs="?", metavar="library", help="library root")
     p.add_argument("--library", help="library root")
@@ -337,7 +337,7 @@ def _cmd_refit(argv: List[str]) -> int:
         result = launcher.refit(library, extra_roots=args.base_library, presets=args.preset,
                                 overwrite=args.overwrite, blender=args.blender, layfigure=args.layfigure)
     except launcher.RefitUnavailable as exc:
-        raise ImportAnythingError(str(exc))
+        raise LayfigureImportError(str(exc))
     _record_converted(library, result)
     if args.json:
         json.dump(result, sys.stdout, indent=1, ensure_ascii=False)
@@ -358,7 +358,7 @@ def _cmd_characters(argv: List[str]) -> int:
             overwrite=args.overwrite, resolution=args.resolution, bake=not args.no_bake,
             blender=args.blender, layfigure=args.layfigure, verbose=args.verbose and not args.json)
     except launcher.RefitUnavailable as exc:
-        raise ImportAnythingError(str(exc))
+        raise LayfigureImportError(str(exc))
     _record_converted(Path(args.out) if args.out else library, result)
     if args.json:
         json.dump(result, sys.stdout, indent=1, ensure_ascii=False)
@@ -380,7 +380,7 @@ def _cmd_humanoid(argv: List[str]) -> int:
             faces=args.faces, overwrite=args.overwrite, head=not args.no_head_morph,
             blender=args.blender, layfigure=args.layfigure, verbose=args.verbose and not args.json)
     except launcher.RefitUnavailable as exc:
-        raise ImportAnythingError(str(exc))
+        raise LayfigureImportError(str(exc))
     out = Path(args.out) if args.out else Path(args.library)
     if (out / MANIFEST_NAME).is_file() and result.get("files"):
         scan_library(out)                    # the sources are not library files: nothing to register them with
@@ -401,7 +401,7 @@ def _cmd_poser(argv: List[str]) -> int:
         result = launcher.poser(library, extra_roots=args.base_library, out=args.out, items=args.item,
                                 overwrite=args.overwrite, blender=args.blender, layfigure=args.layfigure)
     except launcher.RefitUnavailable as exc:
-        raise ImportAnythingError(str(exc))
+        raise LayfigureImportError(str(exc))
     _record_converted(Path(args.out) if args.out else library, result)
     if args.json:
         json.dump(result, sys.stdout, indent=1, ensure_ascii=False)
@@ -437,7 +437,7 @@ def scan_summary(library, manifest, *, dry_run=False, manifest_out=None) -> str:
 def doctor(library, fix=False) -> dict:
     library = Path(library)
     if not library.is_dir():
-        raise ImportAnythingError("library %s is not a directory" % library)
+        raise LayfigureImportError("library %s is not a directory" % library)
     collisions = find_case_collisions(library)
     result = {"library": str(library), "collisions": collisions}
     if fix and collisions:
@@ -514,7 +514,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if argv and argv[0] == "import":
             argv = argv[1:]
         return _cmd_import(argv)
-    except ImportAnythingError as exc:
+    except LayfigureImportError as exc:
         sys.stderr.write("error: %s\n" % exc)
         return 2
     except KeyboardInterrupt:

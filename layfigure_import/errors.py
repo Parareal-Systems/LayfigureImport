@@ -1,26 +1,26 @@
-"""Exception types raised by ImportAnything."""
+"""Exception types raised by Layfigure Import."""
 from __future__ import annotations
 
 
-class ImportAnythingError(Exception):
+class LayfigureImportError(Exception):
     """Base class for all errors raised by this package."""
 
 
-class UnsupportedFormatError(ImportAnythingError):
+class UnsupportedFormatError(LayfigureImportError):
     """The source is not something we can unpack (.exe installer, unknown)."""
 
 
-class NoExtractorError(ImportAnythingError):
+class NoExtractorError(LayfigureImportError):
     """No external tool able to unpack this archive type is installed."""
 
 
-class ExtractionError(ImportAnythingError):
+class ExtractionError(LayfigureImportError):
     """The archive is corrupt, encrypted, too large, or the tool failed."""
 
 
-class NoContentError(ImportAnythingError):
+class NoContentError(LayfigureImportError):
     """The bundle unpacked fine but contains no DAZ/Poser content."""
 
 
-class ManifestError(ImportAnythingError):
+class ManifestError(LayfigureImportError):
     """layfigure_library.json exists but cannot be read or is the wrong format."""

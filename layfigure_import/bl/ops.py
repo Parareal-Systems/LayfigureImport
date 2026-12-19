@@ -66,7 +66,7 @@ def _start(op, title, work, on_done=None):
     except RuntimeError as exc:
         op.report({"ERROR"}, str(exc))
         return {"CANCELLED"}
-    op.report({"INFO"}, f"{title} started; progress is in the ImportAnything panel")
+    op.report({"INFO"}, f"{title} started; progress is in the Layfigure Import panel")
     return {"FINISHED"}
 
 
@@ -83,7 +83,7 @@ def _done_import(job):
         return False
     lines = [ln for ln in job.report.splitlines() if " source(s) " in ln]
     with bpy.context.temp_override(window=win, screen=win.screen):
-        bpy.ops.import_anything.archive_sources(
+        bpy.ops.layfigure_import.archive_sources(
             "INVOKE_DEFAULT", sources="\n".join(sources), library=job.data["library"],
             summary=f"{job.title} {job.status}" + (f": {lines[-1]}" if lines else ""))
     return True
@@ -115,8 +115,8 @@ class _Files:
 
 
 # -- import -----------------------------------------------------------------------------------
-class IMPORT_ANYTHING_OT_import(_Job, _Files, bpy.types.Operator):
-    bl_idname = "import_anything.import_bundle"
+class LAYFIGURE_IMPORT_OT_import(_Job, _Files, bpy.types.Operator):
+    bl_idname = "layfigure_import.import_bundle"
     bl_label = "Import Content Bundle"
     bl_description = ("Unpack DAZ Studio / Poser bundles (.zip, .rar, .7z or a folder) into the library, "
                       "then bring older items and characters onto Genesis 9")
@@ -230,15 +230,15 @@ class _Convert(_Job):
         return _start(self, LABELS[what], work, _done_refresh)
 
 
-class IMPORT_ANYTHING_OT_refit(_Convert, bpy.types.Operator):
-    bl_idname = "import_anything.refit"
+class LAYFIGURE_IMPORT_OT_refit(_Convert, bpy.types.Operator):
+    bl_idname = "layfigure_import.refit"
     bl_label = "Refit Wearables to Genesis 9"
     bl_description = "Convert the library's older-generation clothing, hair and props to Genesis 9"
     what = "refit"
 
 
-class IMPORT_ANYTHING_OT_characters(_Convert, bpy.types.Operator):
-    bl_idname = "import_anything.characters"
+class LAYFIGURE_IMPORT_OT_characters(_Convert, bpy.types.Operator):
+    bl_idname = "layfigure_import.characters"
     bl_label = "Characters to Genesis 9"
     bl_description = "Convert the library's Genesis 1, 2, 3 and 8 characters to Genesis 9 characters"
     what = "characters"
@@ -251,15 +251,15 @@ class IMPORT_ANYTHING_OT_characters(_Convert, bpy.types.Operator):
         return {"resolution": self.resolution, "bake": self.bake}
 
 
-class IMPORT_ANYTHING_OT_poser(_Convert, bpy.types.Operator):
-    bl_idname = "import_anything.poser"
+class LAYFIGURE_IMPORT_OT_poser(_Convert, bpy.types.Operator):
+    bl_idname = "layfigure_import.poser"
     bl_label = "Poser Items to Genesis 9"
     bl_description = "Convert the library's Poser generation-4 items to Genesis 9"
     what = "poser"
 
 
-class IMPORT_ANYTHING_OT_humanoid(_Job, _Files, bpy.types.Operator):
-    bl_idname = "import_anything.humanoid"
+class LAYFIGURE_IMPORT_OT_humanoid(_Job, _Files, bpy.types.Operator):
+    bl_idname = "layfigure_import.humanoid"
     bl_label = "Generated Humanoid to Genesis 9"
     bl_description = ("Turn generated humanoid models (.glb, .gltf, .obj: one textured mesh) into Genesis 9 "
                       "garments, hair, morphs and a character preset")
@@ -298,8 +298,8 @@ class IMPORT_ANYTHING_OT_humanoid(_Job, _Files, bpy.types.Operator):
 
 
 # -- library upkeep ---------------------------------------------------------------------------
-class IMPORT_ANYTHING_OT_scan(_Job, bpy.types.Operator):
-    bl_idname = "import_anything.scan"
+class LAYFIGURE_IMPORT_OT_scan(_Job, bpy.types.Operator):
+    bl_idname = "layfigure_import.scan"
     bl_label = "Rescan Library"
     bl_description = f"Rebuild the library's {MANIFEST_NAME} from what is on disk"
 
@@ -316,8 +316,8 @@ class IMPORT_ANYTHING_OT_scan(_Job, bpy.types.Operator):
         return _start(self, "Library scan", work, _done_refresh)
 
 
-class IMPORT_ANYTHING_OT_doctor(_Job, bpy.types.Operator):
-    bl_idname = "import_anything.doctor"
+class LAYFIGURE_IMPORT_OT_doctor(_Job, bpy.types.Operator):
+    bl_idname = "layfigure_import.doctor"
     bl_label = "Check Library"
     bl_description = ("Find folders and files whose names differ only in case (they break on Windows and "
                       "in case-insensitive lookups)")
@@ -342,8 +342,8 @@ class IMPORT_ANYTHING_OT_doctor(_Job, bpy.types.Operator):
         return _start(self, "Library check", work)
 
 
-class IMPORT_ANYTHING_OT_archive(_Job, bpy.types.Operator):
-    bl_idname = "import_anything.archive_sources"
+class LAYFIGURE_IMPORT_OT_archive(_Job, bpy.types.Operator):
+    bl_idname = "layfigure_import.archive_sources"
     bl_label = "Archive Imported Files"
     bl_description = "Move the imported bundle files into the library's archive folder"
     bl_options = {"INTERNAL"}
@@ -372,7 +372,7 @@ class IMPORT_ANYTHING_OT_archive(_Job, bpy.types.Operator):
             col.label(text=f"... and {len(paths) - 10} more")
         col.separator()
         col.label(text="Cancel leaves them where they are.", icon="INFO")
-        self.layout.operator("import_anything.show_report", icon="TEXT")
+        self.layout.operator("layfigure_import.show_report", icon="TEXT")
 
     def execute(self, context):
         sources, library = self.paths(), self.library
@@ -387,8 +387,8 @@ class IMPORT_ANYTHING_OT_archive(_Job, bpy.types.Operator):
 
 
 # -- job control ------------------------------------------------------------------------------
-class IMPORT_ANYTHING_OT_cancel(bpy.types.Operator):
-    bl_idname = "import_anything.cancel"
+class LAYFIGURE_IMPORT_OT_cancel(bpy.types.Operator):
+    bl_idname = "layfigure_import.cancel"
     bl_label = "Cancel"
     bl_description = "Stop the running job (an import stops after the current bundle)"
 
@@ -401,8 +401,8 @@ class IMPORT_ANYTHING_OT_cancel(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class IMPORT_ANYTHING_OT_show_report(bpy.types.Operator):
-    bl_idname = "import_anything.show_report"
+class LAYFIGURE_IMPORT_OT_show_report(bpy.types.Operator):
+    bl_idname = "layfigure_import.show_report"
     bl_label = "Show Report"
     bl_description = "Open the last job's report in a Text Editor window"
 
@@ -424,9 +424,9 @@ class IMPORT_ANYTHING_OT_show_report(bpy.types.Operator):
         return {"FINISHED"}
 
 
-CLASSES = (IMPORT_ANYTHING_OT_import, IMPORT_ANYTHING_OT_refit, IMPORT_ANYTHING_OT_characters,
-           IMPORT_ANYTHING_OT_poser, IMPORT_ANYTHING_OT_humanoid, IMPORT_ANYTHING_OT_scan,
-           IMPORT_ANYTHING_OT_doctor, IMPORT_ANYTHING_OT_archive, IMPORT_ANYTHING_OT_cancel, IMPORT_ANYTHING_OT_show_report)
+CLASSES = (LAYFIGURE_IMPORT_OT_import, LAYFIGURE_IMPORT_OT_refit, LAYFIGURE_IMPORT_OT_characters,
+           LAYFIGURE_IMPORT_OT_poser, LAYFIGURE_IMPORT_OT_humanoid, LAYFIGURE_IMPORT_OT_scan,
+           LAYFIGURE_IMPORT_OT_doctor, LAYFIGURE_IMPORT_OT_archive, LAYFIGURE_IMPORT_OT_cancel, LAYFIGURE_IMPORT_OT_show_report)
 
 
 def register():

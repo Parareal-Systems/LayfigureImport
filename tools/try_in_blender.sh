@@ -3,7 +3,7 @@
 # Your own Blender preferences, add-ons and recent files are not touched; the profile is
 # deleted when Blender closes.
 #
-#   tools/try_in_blender.sh dist/importanything-1.0.0.zip [../Layfigure/dist/layfigure-0.1.0.zip ...]
+#   tools/try_in_blender.sh dist/layfigure_import-1.0.0.zip [../Layfigure/dist/layfigure-0.1.0.zip ...]
 #   BLENDER=/path/to/blender  LAYFIGURE_LIBRARY=/lib1:/lib2  (defaults to ~/LayfigureLibrary)
 set -euo pipefail
 

@@ -3,11 +3,11 @@ import bpy
 from . import common, jobs
 
 
-class IMPORT_ANYTHING_PT_panel(bpy.types.Panel):
-    bl_label = "ImportAnything"
+class LAYFIGURE_IMPORT_PT_panel(bpy.types.Panel):
+    bl_label = "Layfigure Import"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "ImportAnything"
+    bl_category = "Layfigure Import"
 
     def draw(self, context):
         layout = self.layout
@@ -30,27 +30,27 @@ class IMPORT_ANYTHING_PT_panel(bpy.types.Panel):
                 box.label(text=job.last_line[:90])
             row = box.row(align=True)
             if job.status == "running":
-                row.operator("import_anything.cancel", icon="CANCEL")
-            row.operator("import_anything.show_report", icon="TEXT")
+                row.operator("layfigure_import.cancel", icon="CANCEL")
+            row.operator("layfigure_import.show_report", icon="TEXT")
 
-        layout.operator("import_anything.import_bundle", icon="IMPORT")
+        layout.operator("layfigure_import.import_bundle", icon="IMPORT")
         box = layout.box()
         box.label(text="To Genesis 9")
         col = box.column(align=True)
-        col.operator("import_anything.refit", text="Refit Wearables")
-        col.operator("import_anything.characters", text="Characters")
-        col.operator("import_anything.poser", text="Poser Items")
-        col.operator("import_anything.humanoid", text="Generated Humanoid...")
+        col.operator("layfigure_import.refit", text="Refit Wearables")
+        col.operator("layfigure_import.characters", text="Characters")
+        col.operator("layfigure_import.poser", text="Poser Items")
+        col.operator("layfigure_import.humanoid", text="Generated Humanoid...")
         row = layout.row(align=True)
-        row.operator("import_anything.scan", icon="FILE_REFRESH")
-        row.operator("import_anything.doctor", icon="VIEWZOOM")
+        row.operator("layfigure_import.scan", icon="FILE_REFRESH")
+        row.operator("layfigure_import.doctor", icon="VIEWZOOM")
 
 
-class IMPORT_ANYTHING_FH_bundle(bpy.types.FileHandler):
+class LAYFIGURE_IMPORT_FH_bundle(bpy.types.FileHandler):
     """Drop a .zip / .rar / .7z on Blender to import it."""
-    bl_idname = "IMPORT_ANYTHING_FH_bundle"
+    bl_idname = "LAYFIGURE_IMPORT_FH_bundle"
     bl_label = "DAZ / Poser content bundle"
-    bl_import_operator = "import_anything.import_bundle"
+    bl_import_operator = "layfigure_import.import_bundle"
     bl_file_extensions = ".zip;.rar;.7z"
 
     @classmethod
@@ -59,10 +59,10 @@ class IMPORT_ANYTHING_FH_bundle(bpy.types.FileHandler):
 
 
 def _menu_import(self, context):
-    self.layout.operator("import_anything.import_bundle", text="DAZ / Poser Bundle (ImportAnything)")
+    self.layout.operator("layfigure_import.import_bundle", text="DAZ / Poser Bundle (Layfigure Import)")
 
 
-CLASSES = (IMPORT_ANYTHING_PT_panel, IMPORT_ANYTHING_FH_bundle)
+CLASSES = (LAYFIGURE_IMPORT_PT_panel, LAYFIGURE_IMPORT_FH_bundle)
 
 
 def register():

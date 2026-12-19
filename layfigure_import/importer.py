@@ -16,7 +16,7 @@ from . import layout as layout_mod
 from . import models as models_mod
 from . import scale as scale_mod
 from .constants import ARCHIVE_EXTS, MANIFEST_NAME, STAGING_DIRNAME, ext_of
-from .errors import (ImportAnythingError, NoContentError, UnsupportedFormatError)
+from .errors import (LayfigureImportError, NoContentError, UnsupportedFormatError)
 from .extract import Budget, Limits, detect_kind, extract_archive, sanitize_component
 from .library import (CaseResolver, build_product, cap_warnings, choose_product_id,
                       load_manifest, slugify, upsert_product, write_manifest)
@@ -170,7 +170,7 @@ def import_bundle(source, library, *, overwrite: bool = False, dry_run: bool = F
     * ``dry_run`` - compute and return the full plan; write nothing to the
       library.  Archives are still unpacked, into the system temp dir unless
       ``staging_dir`` is given.
-    * ``staging_dir`` - where to unpack.  Default: ``<library>/.importanything-staging``
+    * ``staging_dir`` - where to unpack.  Default: ``<library>/.layfigure_import-staging``
       (same filesystem, so files are moved rather than copied).
     * ``name`` - product name override (default: Supplement.dsx, else the
       archive/folder name).
@@ -178,7 +178,7 @@ def import_bundle(source, library, *, overwrite: bool = False, dry_run: bool = F
       textures, no library structure) into DSON props; see ``models``.
       ``model_scale`` is the centimetres per unit of such a file.
 
-    Returns a ProductReport.  Raises ImportAnythingError subclasses
+    Returns a ProductReport.  Raises LayfigureImportError subclasses
     (UnsupportedFormatError, NoExtractorError, ExtractionError,
     NoContentError, ManifestError) when nothing could be imported.
     """
@@ -186,13 +186,13 @@ def import_bundle(source, library, *, overwrite: bool = False, dry_run: bool = F
     source, library = Path(source), Path(library)
     limits = limits or Limits()
     if not source.exists():
-        raise ImportAnythingError("source %s does not exist" % source)
+        raise LayfigureImportError("source %s does not exist" % source)
     if library.exists() and not library.is_dir():
-        raise ImportAnythingError("library %s is not a directory" % library)
+        raise LayfigureImportError("library %s is not a directory" % library)
     is_dir = source.is_dir()
     if is_dir:
         if library.exists() and (_is_within(source, library) or _is_within(library, source)):
-            raise ImportAnythingError(
+            raise LayfigureImportError(
                 "source folder %s overlaps the library %s" % (source, library))
     else:
         kind = detect_kind(source)
@@ -258,7 +258,7 @@ def import_bundle(source, library, *, overwrite: bool = False, dry_run: bool = F
                 dest = stage / ("a%d" % counter)
                 try:
                     extract_archive(src, dest, budget, warnings)
-                except ImportAnythingError as exc:
+                except LayfigureImportError as exc:
                     warnings.append("nested archive %s could not be unpacked: %s" % (shown, exc))
                     shutil.rmtree(dest, ignore_errors=True)
                     continue
@@ -478,7 +478,7 @@ def import_many(sources: Sequence, library, **kwargs) -> List[ProductReport]:
             status, msg = "unsupported", str(exc)
         except NoContentError as exc:
             status, msg = "no-content", str(exc)
-        except ImportAnythingError as exc:
+        except LayfigureImportError as exc:
             status, msg = "error", str(exc)
         except OSError as exc:
             status, msg = "error", "%s: %s" % (type(exc).__name__, exc)

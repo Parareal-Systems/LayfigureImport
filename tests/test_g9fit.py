@@ -21,7 +21,7 @@ except ImportError:                                   # outside Blender
     _mu.bvhtree = _bvh
     sys.modules["mathutils"], sys.modules["mathutils.bvhtree"] = _mu, _bvh
 
-from importanything.convert import g9fit  # noqa: E402
+from layfigure_import.convert import g9fit  # noqa: E402
 
 SRC = "/data/Vendor/Outfit/Skirt/Skirt_100.dsf"
 NEW = "/data/Vendor/Outfit/Skirt/Genesis 9/Skirt_100_G9.dsf"

@@ -31,7 +31,7 @@ from .constants import IMAGE_EXTS, ext_of
 from .extract import sanitize_component
 from .poser import obj as obj_reader
 
-AUTHOR = "ImportAnything"
+AUTHOR = "Layfigure Import"
 DEFAULT_SCALE = 100.0
 # PBR maps a generator writes beside the colour map without naming them in the .mtl:
 # <texture stem>_<suffix>.<ext> -> the surface channel it belongs on

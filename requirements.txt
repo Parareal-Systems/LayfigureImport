@@ -1,4 +1,4 @@
-# ImportAnything itself needs nothing from here: the importer is standard library only, and the
+# Layfigure Import itself needs nothing from here: the importer is standard library only, and the
 # Genesis 9 conversions run inside Blender with the numpy that ships with it.
 #
 # Optional, for the `humanoid` command's head morph only (a Genesis 9 head shaped like the head of
@@ -10,10 +10,10 @@
 #     python3 -m venv .venv
 #     .venv/bin/python -m pip install -r requirements.txt
 #
-# The command looks for `.venv/bin/python` beside this file (or IMPORTANYTHING_LANDMARK_PYTHON).
-# The detector also needs Google's model file, about 4 MB (or IMPORTANYTHING_FACE_MODEL):
+# The command looks for `.venv/bin/python` beside this file (or LAYFIGURE_IMPORT_LANDMARK_PYTHON).
+# The detector also needs Google's model file, about 4 MB (or LAYFIGURE_IMPORT_FACE_MODEL):
 #
-#     mkdir -p ~/.cache/importanything
-#     curl -L -o ~/.cache/importanything/face_landmarker.task \
+#     mkdir -p ~/.cache/layfigure_import
+#     curl -L -o ~/.cache/layfigure_import/face_landmarker.task \
 #       https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 mediapipe>=0.10.14

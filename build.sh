@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the installable Blender extension: dist/importanything-<version>.zip
+# Build the installable Blender extension: dist/layfigure_import-<version>.zip
 #
 #   ./build.sh              build, validate, then open Blender with it in a throwaway profile
 #   ./build.sh --no-launch  build and validate only
@@ -13,19 +13,19 @@ LAUNCH=1
 command -v "$BLENDER" >/dev/null || { echo "Blender not found (set BLENDER=/path/to/blender)" >&2; exit 1; }
 
 cd "$HERE"
-code_ver="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' importanything/__init__.py)"
-manifest_ver="$(sed -n 's/^version = "\(.*\)"/\1/p' importanything/blender_manifest.toml)"
+code_ver="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' layfigure_import/__init__.py)"
+manifest_ver="$(sed -n 's/^version = "\(.*\)"/\1/p' layfigure_import/blender_manifest.toml)"
 [ "$code_ver" = "$manifest_ver" ] || {
   echo "Version mismatch: __init__.py has $code_ver, blender_manifest.toml has $manifest_ver" >&2; exit 1; }
-find importanything -name __pycache__ -prune -exec rm -rf {} +
+find layfigure_import -name __pycache__ -prune -exec rm -rf {} +
 mkdir -p dist
-rm -f dist/importanything-*.zip
+rm -f dist/layfigure_import-*.zip
 
 # --factory-startup keeps your own Blender preferences and add-ons out of the build.
-"$BLENDER" --factory-startup --command extension build --source-dir importanything --output-dir dist
-zip="$(ls dist/importanything-*.zip)"
+"$BLENDER" --factory-startup --command extension build --source-dir layfigure_import --output-dir dist
+zip="$(ls dist/layfigure_import-*.zip)"
 "$BLENDER" --factory-startup --command extension validate "$zip"
-find importanything -name __pycache__ -prune -exec rm -rf {} +
+find layfigure_import -name __pycache__ -prune -exec rm -rf {} +
 
 echo
 echo "Built $HERE/$zip"

@@ -6,7 +6,7 @@ MANIFEST_FORMAT = "layfigure-library"
 MANIFEST_VERSION = 1
 
 #: Default staging folder name when staging inside the library root.
-STAGING_DIRNAME = ".importanything-staging"
+STAGING_DIRNAME = ".layfigure_import-staging"
 
 #: Folder in the library root where imported bundle files are put away (not content: scans skip it).
 ARCHIVE_DIRNAME = "archive"

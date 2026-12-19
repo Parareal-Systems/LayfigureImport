@@ -26,7 +26,7 @@ def main():
     import layfigure.dson.morphs  # noqa: F401
     import layfigure.dson.scene  # noqa: F401
     from layfigure import dson
-    from importanything.convert import character_g9, g9fit
+    from layfigure_import.convert import character_g9, g9fit
 
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)

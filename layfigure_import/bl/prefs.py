@@ -4,18 +4,18 @@ from bpy.props import CollectionProperty, StringProperty
 from . import common
 
 
-class ImportAnythingBase(bpy.types.PropertyGroup):
+class LayfigureImportBase(bpy.types.PropertyGroup):
     path: StringProperty(name="Library", subtype="DIR_PATH")
 
 
-class ImportAnythingPreferences(bpy.types.AddonPreferences):
+class LayfigureImportPreferences(bpy.types.AddonPreferences):
     bl_idname = common.ROOT_PKG
 
     library: StringProperty(
         name="Library", subtype="DIR_PATH",
         description="Layfigure library that imports and conversions write into "
                     "(empty: Layfigure's first content library)")
-    bases: CollectionProperty(type=ImportAnythingBase)
+    bases: CollectionProperty(type=LayfigureImportBase)
     layfigure_path: StringProperty(
         name="Layfigure", subtype="DIR_PATH",
         description="Only for a Layfigure that is not installed as an extension: its folder "
@@ -26,7 +26,7 @@ class ImportAnythingPreferences(bpy.types.AddonPreferences):
                     "installed (it cannot go into Blender's own Python; see requirements.txt)")
     face_model: StringProperty(
         name="Face Model", subtype="FILE_PATH",
-        description="face_landmarker.task for the head morph (empty: ~/.cache/importanything/face_landmarker.task)")
+        description="face_landmarker.task for the head morph (empty: ~/.cache/layfigure_import/face_landmarker.task)")
 
     def draw(self, context):
         layout = self.layout
@@ -42,8 +42,8 @@ class ImportAnythingPreferences(bpy.types.AddonPreferences):
         for i, b in enumerate(self.bases):
             row = box.row(align=True)
             row.prop(b, "path", text="")
-            row.operator("import_anything.remove_base", text="", icon="X").index = i
-        box.operator("import_anything.add_base", icon="ADD")
+            row.operator("layfigure_import.remove_base", text="", icon="X").index = i
+        box.operator("layfigure_import.add_base", icon="ADD")
         extra = [b for b in bases if b not in {bpy.path.abspath(x.path) for x in self.bases}]
         for b in extra:
             box.label(text=f"From Layfigure: {b}", icon="DOT")
@@ -69,8 +69,8 @@ class ImportAnythingPreferences(bpy.types.AddonPreferences):
             box.label(text=".rar / .7z need 7-Zip, unrar or bsdtar installed; none found", icon="ERROR")
 
 
-class IMPORT_ANYTHING_OT_add_base(bpy.types.Operator):
-    bl_idname = "import_anything.add_base"
+class LAYFIGURE_IMPORT_OT_add_base(bpy.types.Operator):
+    bl_idname = "layfigure_import.add_base"
     bl_label = "Add Library"
     bl_description = "Add a library to read from"
     bl_options = {"INTERNAL"}
@@ -80,8 +80,8 @@ class IMPORT_ANYTHING_OT_add_base(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class IMPORT_ANYTHING_OT_remove_base(bpy.types.Operator):
-    bl_idname = "import_anything.remove_base"
+class LAYFIGURE_IMPORT_OT_remove_base(bpy.types.Operator):
+    bl_idname = "layfigure_import.remove_base"
     bl_label = "Remove Library"
     bl_options = {"INTERNAL"}
 
@@ -92,8 +92,8 @@ class IMPORT_ANYTHING_OT_remove_base(bpy.types.Operator):
         return {"FINISHED"}
 
 
-CLASSES = (ImportAnythingBase, ImportAnythingPreferences, IMPORT_ANYTHING_OT_add_base,
-           IMPORT_ANYTHING_OT_remove_base)
+CLASSES = (LayfigureImportBase, LayfigureImportPreferences, LAYFIGURE_IMPORT_OT_add_base,
+           LAYFIGURE_IMPORT_OT_remove_base)
 
 
 def register():

@@ -22,7 +22,7 @@ def main():
     import layfigure.dson.library  # noqa: F401
     import layfigure.dson.scene  # noqa: F401
     from layfigure import dson
-    from importanything.convert import poser_g9
+    from layfigure_import.convert import poser_g9
 
     os.makedirs(job["out"], exist_ok=True)
     roots = list(dict.fromkeys(job["roots"] + [job["out"]]))

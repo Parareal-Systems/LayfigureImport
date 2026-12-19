@@ -74,7 +74,7 @@ def refresh_layfigure():
         try:
             importlib.import_module(key + ".bl.common").get_library(refresh=True)
         except Exception as exc:
-            print("ImportAnything: could not refresh Layfigure's library:", exc)
+            print("Layfigure Import: could not refresh Layfigure's library:", exc)
 
 
 # -- libraries --------------------------------------------------------------------------------
@@ -98,7 +98,7 @@ def libraries(p=None):
 def require_library(p=None):
     target, bases = libraries(p)
     if not target:
-        raise SetupError("No library: set one in ImportAnything's preferences, or add one to Layfigure's")
+        raise SetupError("No library: set one in Layfigure Import's preferences, or add one to Layfigure's")
     return target, bases
 
 
@@ -109,9 +109,9 @@ def run_options(p=None):
     folder, why = layfigure_folder(p)
     env = {}
     if p and p.landmark_python:
-        env["IMPORTANYTHING_LANDMARK_PYTHON"] = os.path.abspath(bpy.path.abspath(p.landmark_python))
+        env["LAYFIGURE_IMPORT_LANDMARK_PYTHON"] = os.path.abspath(bpy.path.abspath(p.landmark_python))
     if p and p.face_model:
-        env["IMPORTANYTHING_FACE_MODEL"] = os.path.abspath(bpy.path.abspath(p.face_model))
+        env["LAYFIGURE_IMPORT_FACE_MODEL"] = os.path.abspath(bpy.path.abspath(p.face_model))
     return {"blender": bpy.app.binary_path, "layfigure": folder, "env": env}, why
 
 

@@ -1,8 +1,8 @@
-"""Tests for ImportAnything (stdlib unittest, synthetic fixtures).
+"""Tests for Layfigure Import (stdlib unittest, synthetic fixtures).
 
-Fixtures are built under $IMPORTANYTHING_TEST_TMP (default: system temp dir).
+Fixtures are built under $LAYFIGURE_IMPORT_TEST_TMP (default: system temp dir).
 
-    IMPORTANYTHING_TEST_TMP=/some/scratch python3 -B -m unittest discover -s tests -v
+    LAYFIGURE_IMPORT_TEST_TMP=/some/scratch python3 -B -m unittest discover -s tests -v
 """
 import gzip
 import io
@@ -23,11 +23,11 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import importanything as ia                      # noqa: E402
-from importanything import cli, dson, extract    # noqa: E402
-from importanything.constants import MANIFEST_NAME, STAGING_DIRNAME  # noqa: E402
+import layfigure_import as ia                      # noqa: E402
+from layfigure_import import cli, dson, extract    # noqa: E402
+from layfigure_import.constants import MANIFEST_NAME, STAGING_DIRNAME  # noqa: E402
 
-BASE_TMP = os.environ.get("IMPORTANYTHING_TEST_TMP") or tempfile.gettempdir()
+BASE_TMP = os.environ.get("LAYFIGURE_IMPORT_TEST_TMP") or tempfile.gettempdir()
 SEVENZ = extract.find_tool("7z")
 
 
@@ -524,7 +524,7 @@ class ImportTests(Base):
 
     def test_source_inside_library_rejected(self):
         write_tree(self.lib, {"People/x.duf": duf()})
-        with self.assertRaises(ia.ImportAnythingError):
+        with self.assertRaises(ia.LayfigureImportError):
             ia.import_bundle(self.lib / "People", self.lib)
 
     def test_dry_run_writes_nothing(self):
@@ -818,7 +818,7 @@ class ConvertedTests(Base):
         self.assertEqual(p["figures"], ["Genesis 8 Female"])
 
     def test_figure_order_for_a_later_alphabet(self):
-        from importanything.library import ordered_figures
+        from layfigure_import.library import ordered_figures
         files = ["People/Victoria 4/x.duf", "People/Genesis 9/x.duf", "People/Genesis/x.duf"]
         self.assertEqual(ordered_figures(files), ["Genesis", "Genesis 9", "Victoria 4"])
         self.assertEqual(ordered_figures(files, ["victoria 4", "Nobody"]), ["Victoria 4", "Genesis", "Genesis 9"])
@@ -841,7 +841,7 @@ class ScaleTests(Base):
                 for n, s in pieces.items()}
 
     def test_set_scale_votes(self):
-        from importanything import scale
+        from layfigure_import import scale
         m = [(n, s / 100.0) for n, s in self.BIG.items()]
         self.assertEqual(scale.set_scale(m)[0], 0.1)
         self.assertEqual(scale.set_scale([(n, s / 100.0) for n, s in self.LIFE.items()]), (1.0, ""))
@@ -958,7 +958,7 @@ class ModelTests(Base):
         self.assertIn("Runtime/Geometries/V/hat.obj", r.product["files"])
 
     def test_names(self):
-        from importanything import models
+        from layfigure_import import models
         self.assertEqual(models.naming("Meshy_AI_Stone_Idol_0906203232_texture"), ("Meshy", "Stone Idol"))
         self.assertEqual(models.naming("old_chair_texture_obj"), ("Models", "old chair"))
         self.assertEqual(models.naming("Lamp"), ("Models", "Lamp"))
@@ -1017,13 +1017,13 @@ class CliTests(Base):
         z = make_zip(self.src / "hero.zip", DIM_FILES)
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
                    PYTHONPATH=str(Path(__file__).resolve().parent.parent))
-        proc = subprocess.run([sys.executable, "-m", "importanything", str(z), "--library",
+        proc = subprocess.run([sys.executable, "-m", "layfigure_import", str(z), "--library",
                                str(self.lib)], env=env, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE, text=True, cwd=str(self.tmp))
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("[OK]", proc.stdout)
         self.assertEqual(len(self.manifest()["products"]), 1)
-        proc = subprocess.run([sys.executable, "-m", "importanything"], env=env,
+        proc = subprocess.run([sys.executable, "-m", "layfigure_import"], env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                               cwd=str(self.tmp))
         self.assertEqual(proc.returncode, 2)
@@ -1031,7 +1031,7 @@ class CliTests(Base):
 
 class ArchiveTests(Base):
     def test_moves_imported_files_and_scans_skip_them(self):
-        from importanything import archive
+        from layfigure_import import archive
         z = make_zip(self.src / "hero.zip", DIM_FILES)
         reports = ia.import_many([z], self.lib)
         self.assertEqual(archive.archivable(reports), [str(z)])
@@ -1044,7 +1044,7 @@ class ArchiveTests(Base):
         self.assertFalse([f for f in files if f.lower().startswith("archive/")], files)
 
     def test_identical_is_removed_and_different_gets_a_new_name(self):
-        from importanything import archive
+        from layfigure_import import archive
         (self.lib / "Archive").mkdir(parents=True)             # an existing spelling is kept
         (self.lib / "Archive" / "a.zip").write_bytes(b"one")
         same = self.src / "a.zip"
@@ -1059,7 +1059,7 @@ class ArchiveTests(Base):
         self.assertFalse((self.lib / "archive").exists())
 
     def test_split_rar_moves_as_a_set_and_folders_stay(self):
-        from importanything import archive
+        from layfigure_import import archive
         for n in (1, 2, 3):
             (self.src / f"big.part{n}.rar").write_bytes(b"x%d" % n)
         (self.src / "other.part1.rar").write_bytes(b"y")
@@ -1091,7 +1091,7 @@ class ArchiveTests(Base):
 
 class ConvertAfterImportTests(Base):
     def test_only_imported_older_presets_are_offered(self):
-        from importanything.convert import launcher
+        from layfigure_import.convert import launcher
         files = ["People/Genesis 8 Female/Clothing/X/Shirt.duf", "People/Genesis 9/Characters/Hero.duf",
                  "People/Genesis 8 Female/Clothing/X/Shirt.duf.png", "data/Daz 3D/x.dsf",
                  "Props/Chair.duf"]
@@ -1100,7 +1100,7 @@ class ConvertAfterImportTests(Base):
     def test_nothing_convertible_does_not_start_blender(self):
         z = make_zip(self.src / "hero.zip", DIM_FILES)          # Genesis 9 only
         buf = io.StringIO()
-        with mock.patch("importanything.convert.launcher._run") as run, redirect_stdout(buf):
+        with mock.patch("layfigure_import.convert.launcher._run") as run, redirect_stdout(buf):
             cli.main([str(z), "--library", str(self.lib), "--no-archive"])
         run.assert_not_called()
         self.assertIn("nothing in the imported bundle(s)", buf.getvalue())
@@ -1115,7 +1115,7 @@ class ConvertAfterImportTests(Base):
         def fake_run(script, tag, what, job, **kw):
             seen.append((script, job.get("within")))
             return {"converted": [], "skipped": [], "failed": [], "files": {}}
-        with mock.patch("importanything.convert.launcher._run", side_effect=fake_run), \
+        with mock.patch("layfigure_import.convert.launcher._run", side_effect=fake_run), \
                 redirect_stdout(io.StringIO()):
             cli.main([str(z), "--library", str(self.lib), "--no-archive"])
         self.assertEqual(seen, [("run_g9fit.py", ["/People/Genesis 8 Female/Clothing/X/Shirt.duf"]),

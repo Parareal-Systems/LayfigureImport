@@ -1,9 +1,9 @@
 """Tests for the Poser readers (stdlib unittest, synthetic fixtures).
 
-    IMPORTANYTHING_TEST_TMP=/some/scratch python3 -B -m unittest discover -s tests -v
+    LAYFIGURE_IMPORT_TEST_TMP=/some/scratch python3 -B -m unittest discover -s tests -v
 
 One test parses real Poser files when a library holding them is available: set
-``IMPORTANYTHING_POSER_LIBRARY`` or keep a LayfigureLibrary in the Layfigure folder next
+``LAYFIGURE_IMPORT_POSER_LIBRARY`` or keep a LayfigureLibrary in the Layfigure folder next
 to this project. It is skipped otherwise.
 """
 import gzip
@@ -16,11 +16,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from importanything import cli                       # noqa: E402
-from importanything.poser import obj, reader         # noqa: E402
+from layfigure_import import cli                       # noqa: E402
+from layfigure_import.poser import obj, reader         # noqa: E402
 
-BASE_TMP = os.environ.get("IMPORTANYTHING_TEST_TMP") or tempfile.gettempdir()
-REAL_LIBRARY = os.environ.get("IMPORTANYTHING_POSER_LIBRARY") or str(
+BASE_TMP = os.environ.get("LAYFIGURE_IMPORT_TEST_TMP") or tempfile.gettempdir()
+REAL_LIBRARY = os.environ.get("LAYFIGURE_IMPORT_POSER_LIBRARY") or str(
     Path(__file__).resolve().parent.parent.parent / "Layfigure" / "LayfigureLibrary")
 
 # A conforming figure the way Poser 5+ writes it, with the irregularities seen in real files:

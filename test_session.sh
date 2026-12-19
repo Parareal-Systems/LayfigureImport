@@ -11,10 +11,10 @@
 #   ./test_session.sh --install            build, then install into YOUR Blender profile and save the
 #                                          library paths in its preferences (close Blender first)
 #
-# Builds every add-on project beside this one that has a build*.sh (Layfigure, ImportAnything, ...), with
+# Builds every add-on project beside this one that has a build*.sh (Layfigure, Layfigure Import, ...), with
 # those scripts, then installs and enables the zips in an empty profile (BLENDER_USER_RESOURCES in a temp
 # folder), so your own preferences and add-ons are never loaded or changed. The libraries are set in
-# Layfigure's preferences, and ImportAnything follows them: LAYFIGURE_LIBRARY (':'-separated) if set, else
+# Layfigure's preferences, and Layfigure Import follows them: LAYFIGURE_LIBRARY (':'-separated) if set, else
 # ~/LayfigureLibrary, each with its sub-libraries (child folders with a layfigure_library.json). Imports go into the
 # first one. Per-machine values can go in ~/.config/layfigure/env as KEY=VALUE lines (see layfigure_env.sh); the
 # environment wins.
@@ -87,7 +87,7 @@ def addon(mod):
 missing = [m for m in os.environ.get("LAYFIGURE_TEST_ADDONS", "").split() if addon(m) is None]
 if missing:
     print("LAYFIGURE TEST: not enabled:", ", ".join(missing))
-bb = addon("layfigure")                 # ImportAnything uses Layfigure's libraries unless set otherwise
+bb = addon("layfigure")                 # Layfigure Import uses Layfigure's libraries unless set otherwise
 if bb is not None:
     roots = bb.preferences.roots
     have = {r.path for r in roots}

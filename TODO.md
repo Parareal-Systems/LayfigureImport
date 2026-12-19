@@ -1,4 +1,4 @@
-# To do in ImportAnything
+# To do in Layfigure Import
 
 ## Open
 
@@ -19,6 +19,9 @@
   than the model's at a temple and show at the hairline corner; Genesis 9's neck is not shaped to the model's; the painted face has no eyes and only the colour map is
   carried; the skin tone is one flat colour off the face. Not opened in DAZ Studio. The loose-model importer
   still assumes Y is up (a Z-up export lies on its back as a prop).
+
+- **Conversions since the move beside Layfigure.** The unit tests pass, but `refit`, `characters`, `poser` and
+  `humanoid` have not been run in Blender since.
 
 ## Investigate
 

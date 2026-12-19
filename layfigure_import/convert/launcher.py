@@ -17,7 +17,7 @@ class RefitUnavailable(Exception):
 
 
 def default_layfigure() -> str:
-    """Layfigure normally sits next to the ImportAnything folder."""
+    """Layfigure normally sits next to the Layfigure Import folder."""
     return os.environ.get("LAYFIGURE_PATH") or os.path.join(
         os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "Layfigure")
 
@@ -34,7 +34,7 @@ def _run(script, tag, what, job, *, blender=None, layfigure=None, verbose=False,
     layfigure = layfigure or default_layfigure()
     if not os.path.isdir(os.path.join(layfigure, "layfigure", "dson")):
         raise RefitUnavailable(f"Layfigure not found at {layfigure} (pass --layfigure / set LAYFIGURE_PATH)")
-    with tempfile.TemporaryDirectory(prefix="importanything-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="layfigure_import-") as tmp:
         job = dict(job, layfigure=layfigure, report=os.path.join(tmp, "report.json"))
         job_file = os.path.join(tmp, "job.json")
         with open(job_file, "w", encoding="utf-8") as f:

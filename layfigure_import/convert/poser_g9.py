@@ -53,7 +53,7 @@ G9_LIMB = {"Collar": "shoulder", "Shldr": "upperarm", "ForeArm": "forearm", "Han
            "Thigh": "thigh", "Shin": "shin", "Foot": "foot", "Toe": "toes"}
 NOT_A_FIT_CM = 15.0        # median distance beyond which a figure is not clothing for these bodies
 LOOSE_FIT_CM = 2.5         # mean distance beyond which the nearest-surface method gets rough
-AUTHOR = "ImportAnything (converted from Poser)"
+AUTHOR = "Layfigure Import (converted from Poser)"
 
 
 # -- Genesis 1 ------------------------------------------------------------------------

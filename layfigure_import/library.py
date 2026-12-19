@@ -319,7 +319,7 @@ def build_product(*, id: str, name: str, source: Optional[str], sha256: Optional
     if "poser" in formats and "dson" not in formats:
         warnings.append(
             "Poser-only content: files were copied but Layfigure cannot load them "
-            "(it reads DSON .duf/.dsf only; ImportAnything does not convert Poser formats)")
+            "(it reads DSON .duf/.dsf only; Layfigure Import does not convert Poser formats)")
     elif formats == ["other"]:
         warnings.append("no DSON or Poser content files in this product "
                         "(textures/documentation only)")
