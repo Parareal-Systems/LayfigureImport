@@ -26,7 +26,7 @@ jobs:
   extension:
     permissions:
       contents: write
-    uses: Parareal-Systems/.github/.github/workflows/blender-extension.yml@blender-extension
+    uses: Parareal-Systems/.github/.github/workflows/blender-extension.yml@main
     with:
       packages: python3-numpy 7zip
       tests: python3 -B -m unittest discover -s tests -v
