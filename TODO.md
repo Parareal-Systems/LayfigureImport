@@ -22,8 +22,3 @@
 
 - **Conversions since the move beside Layfigure.** The unit tests pass, but `refit`, `characters`, `poser` and
   `humanoid` have not been run in Blender since.
-
-## Investigate
-
-https://www.renderhub.com/after-choices/ac-skin-lab-for-genesis-9
-https://www.renderhub.com/after-choices/ac-micro-skin-detailor-for-genesis-9
