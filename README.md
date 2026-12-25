@@ -3,7 +3,7 @@
 Unpacks DAZ Studio / Poser content bundles (`.zip`, `.rar`, `.7z`, nested
 archives, or already-unpacked folders) and merges them into a normalised
 **Layfigure library**: a plain unpacked DAZ content directory plus a manifest,
-`layfigure_library.json`. The Layfigure add-on reads that library.
+`layfigure_library.json`. The [Layfigure](https://github.com/Parareal-Systems/Layfigure) add-on reads that library.
 
 Python 3.9+ (developed on 3.14), standard library only, no `bpy`. The one optional dependency
 (for the `humanoid` command's head morph) is in `requirements.txt`.
